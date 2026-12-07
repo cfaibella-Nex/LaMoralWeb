@@ -54,7 +54,7 @@ function filaAgenda(a, { passada = false } = {}) {
   const titol = a.exemple ? `${vf('Exemple')} ${esc(a.titol)}` : esc(a.titol);
   const accio = passada ? '' : a.inscripcio
     ? `<a class="boto boto--linia boto--petit" href="/agenda?activitat=${esc(a.id)}#inscripcio">Inscriu-t'hi</a>`
-    : a.nomesSocis ? `<span class="act__nota">Només socis</span>` : `<span class="act__nota">Entrada lliure</span>`;
+    : a.nomesSocis ? `<span class="act__nota">Només Amics</span>` : `<span class="act__nota">Entrada lliure</span>`;
   return `<li class="act" id="${esc(a.id)}" data-cat="${esc(a.cat)}">
   <time class="act__data" datetime="${a.data}"><b>${p.d}</b><span>${MESOS[p.m - 1]}</span>${passada ? `<span>${p.y}</span>` : ''}</time>
   <div class="act__cos">
@@ -63,7 +63,7 @@ function filaAgenda(a, { passada = false } = {}) {
     <p class="act__meta meta"><span>${esc(dataLlarga(a.data))}</span><span>${esc(a.hora)} h</span><span>${esc(a.lloc)}</span></p>
     ${a.text ? `<p class="act__text">${esc(a.text)}</p>` : ''}
   </div>
-  <div class="act__peu">${passada ? '' : `<p class="act__preu">Socis <b>${esc(a.preuSoci)}</b><br>General <b>${esc(a.preu)}</b></p>`}${accio}</div>
+  <div class="act__peu">${passada ? '' : `<p class="act__preu">Amics <b>${esc(a.preuSoci)}</b><br>General <b>${esc(a.preu)}</b></p>`}${accio}</div>
 </li>`;
 }
 const llista = (arr, o) => arr.length ? arr.map((a) => filaAgenda(a, o)).join('\n') : `<li class="act act--buida"><p>Ara mateix no hi ha activitats publicades. Segueix-nos a <a href="https://www.instagram.com/cooperativalamoral/" rel="noopener">Instagram</a> per estar al dia.</p></li>`;
@@ -148,10 +148,10 @@ const nav = [
   ['qui-som', '/qui-som', 'Qui som'],
   ['agenda', '/agenda', 'Agenda'],
   ['espais', '/espais', 'Espais'],
-  ['raco-del-soci', '/raco-del-soci', 'Racó del soci'],
+  ['amics-de-la-moral', '/amics-de-la-moral', 'Amics de La Moral'],
   ['contacte', '/contacte', 'Contacte'],
 ];
-const navHTML = (actiu) => nav.map(([id, href, txt]) => `<li><a href="${href}"${id === actiu ? ' aria-current="page"' : ''}${id === 'raco-del-soci' ? ' class="nav__soci"' : ''}>${txt}</a></li>`).join('');
+const navHTML = (actiu) => nav.map(([id, href, txt]) => `<li><a href="${href}"${id === actiu ? ' aria-current="page"' : ''}${id === 'amics-de-la-moral' ? ' class="nav__soci"' : ''}>${txt}</a></li>`).join('');
 
 const camps = `<input type="text" name="web" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true"><input type="hidden" name="t" value="">`;
 const consentiment = `<label class="chk"><input type="checkbox" name="consentiment" value="si" required="required"><span>He llegit la <a href="/privacitat">política de privacitat</a> i accepto que La Moral faci servir aquestes dades només per respondre'm. *</span></label>`;

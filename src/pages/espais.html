@@ -12,12 +12,31 @@
     <p class="etiqueta">Espais</p>
     <h1>Dues sales per fer-hi coses</h1>
     <p class="entradeta">Per a entitats, companyies, escoles i famílies del barri. Explica'ns què vols fer i et responem amb disponibilitat i preu.</p>
-    <nav class="dins-pagina" aria-label="En aquesta pàgina"><a href="#sala-actes">Sala d'actes</a><a href="#sala-polivalent">Sala polivalent</a><a href="#reserva">Sol·licitar una sala</a></nav>
+    <nav class="dins-pagina" aria-label="En aquesta pàgina"><a href="#sala-actes">Sala d'actes</a><a href="#planol">Plànol del teatre</a><a href="#sala-polivalent">Sala polivalent</a><a href="#reserva">Sol·licitar una sala</a></nav>
   </header>
 
   <div class="espais">
 {{espais}}
   </div>
+
+  <section class="bloc planol esgrafiat esgrafiat--petxina" id="planol" aria-labelledby="t-planol">
+    <div class="bloc__cap">
+      <div>
+        <p class="etiqueta">La sala d'actes, en planta</p>
+        <h2 id="t-planol">El teatre de la casa</h2>
+      </div>
+      <p class="planol__intro">Platea de 13,50 per 8,70 metres i escenari de 6,50 metres de fons, amb fossa de 2,50 metres d'alçada, teló i pantalla mòbil.</p>
+    </div>
+    <figure class="planol__figura">
+      <div class="planol__dibuix">
+        <picture><source srcset="/assets/img/planol-teatre.webp" type="image/webp"><img src="/assets/img/planol-teatre.png" width="2360" height="642" loading="lazy" decoding="async" alt="Plànol de la sala d'actes: entrades per l'esquerra, platea de 13,50 per 8,70 m, embocadura de 8 m i escenari de 6,50 m de fons amb escales a banda i banda. A la dreta, secció de l'escenari."></picture>
+        <span class="planol__etiq planol__etiq--platea">Platea</span>
+        <span class="planol__etiq planol__etiq--escenari">Escenari</span>
+        <span class="planol__etiq planol__etiq--seccio">Secció</span>
+      </div>
+      <figcaption>Plànol publicat en un catàleg de teatres del Barcelonès. <span class="vf">Font i any</span></figcaption>
+    </figure>
+  </section>
 
   <section class="bloc doble doble--form lavat foto-sala" id="reserva" aria-labelledby="t-reserva">
     <div>
@@ -25,7 +44,7 @@
       <p>Enviar el formulari no és una reserva confirmada: et respondrem amb la disponibilitat i el preu en pocs dies.</p>
       <h3>Condicions bàsiques</h3>
       <ul class="llista">{{espais:condicions}}</ul>
-      <p class="nota"><span class="vf">Tarifes per a socis i no socis</span></p>
+      <p class="nota"><span class="vf">Tarifes general i per als Amics de La Moral</span></p>
     </div>
     <form class="formulari" action="/api/formulari" method="post" data-formulari>
       <input type="hidden" name="tipus" value="reserva">
@@ -45,7 +64,7 @@
         <div class="camp"><label for="r-tel">Telèfon *</label><input id="r-tel" name="telefon" type="tel" required="required" autocomplete="tel" maxlength="30"></div>
       </div>
       <div class="camp"><label for="r-correu">Correu *</label><input id="r-correu" name="correu" type="email" required="required" autocomplete="email" maxlength="200"></div>
-      <fieldset class="camp"><legend>Ets soci/sòcia o entitat sòcia?</legend><div class="opcions"><label><input type="radio" name="soci" value="si"> Sí</label><label><input type="radio" name="soci" value="no" checked="checked"> No</label></div></fieldset>
+      <fieldset class="camp"><legend>Ets soci o sòcia dels Amics de La Moral?</legend><div class="opcions"><label><input type="radio" name="soci" value="si"> Sí</label><label><input type="radio" name="soci" value="no" checked="checked"> No</label></div></fieldset>
       <div class="camp"><label for="r-msg">Explica'ns una mica més</label><textarea id="r-msg" name="missatge" maxlength="2000"></textarea></div>
       {{form:consentiment}}
       <button class="boto" type="submit">Envia la sol·licitud</button>

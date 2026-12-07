@@ -706,3 +706,29 @@ select option { background: var(--paper); color: var(--tinta); }
 @media (max-width: 760px) { .lavat::before, .lavat.doble--form::before, .lavat.soci::before { background: rgb(252 251 249 / .9); } .esgrafiat::after { opacity: .07; } }
 ol.cronologia.esgrafiat { padding-left: max(24px, calc((100% - var(--amplada)) / 2 + 24px)); padding-right: max(24px, calc((100% - var(--amplada)) / 2 + 24px)); padding-bottom: 40px; }
 .foto-historia.vel-fosc::before { background: linear-gradient(90deg, rgb(var(--vel) / .9) 0%, rgb(var(--vel) / .7) 55%, rgb(var(--vel) / .34) 100%); }
+
+/* ============ v13 · Amics de La Moral i plànol del teatre ============ */
+/* Xifres: ara en són tres */
+.xifres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) { .xifres { grid-template-columns: minmax(0, 1fr); } .xifres.amb-foto div { border-left: 0; border-top: 1px solid rgb(var(--llum) / .18); padding-top: 36px; padding-bottom: 32px; } }
+/* Dues entitats, una casa */
+.entitats__graella { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-top: 1.5px solid var(--tinta); }
+.entitat { padding: 32px 40px 36px 0; }
+.entitat + .entitat { padding-left: 40px; border-left: 1px solid var(--linia); }
+.entitat__any { font: 400 clamp(40px, 5vw, 64px)/1 var(--display); color: var(--granat); margin-bottom: 14px; }
+.entitat--amics .entitat__any { color: var(--terracota); }
+.entitat h3 { font: 400 clamp(24px, 2.6vw, 32px)/1.1 var(--display); margin-bottom: 10px; }
+.entitat p:last-child { color: var(--gris); max-width: 46ch; }
+@media (max-width: 760px) { .entitats__graella { grid-template-columns: minmax(0, 1fr); } .entitat, .entitat + .entitat { padding: 28px 0; border-left: 0; } .entitat + .entitat { border-top: 1px solid var(--linia); } }
+/* Plànol del teatre */
+.planol .bloc__cap { align-items: end; gap: 24px 64px; }
+.planol__intro { max-width: 44ch; color: var(--gris); }
+.planol__figura { margin: 0; padding: 40px; background: var(--paper); border: 1px solid var(--linia); background-image: linear-gradient(var(--linia) 1px, transparent 1px), linear-gradient(90deg, var(--linia) 1px, transparent 1px); background-size: 32px 32px; background-position: -1px -1px; }
+.planol__dibuix { position: relative; }
+.planol__dibuix img { display: block; width: 100%; height: auto; }
+.planol__etiq { position: absolute; font: 400 clamp(15px, 1.6vw, 22px)/1 var(--display); color: var(--granat); background: var(--paper); padding: 2px 8px; }
+.planol__etiq--platea { left: 26%; top: 24%; }
+.planol__etiq--escenari { left: 52%; top: 24%; }
+.planol__etiq--seccio { right: 7%; top: 2%; }
+.planol figcaption { margin-top: 18px; font-size: 13px; color: var(--gris); }
+@media (max-width: 760px) { .planol__figura { padding: 16px; overflow-x: auto; } .planol__dibuix { min-width: 620px; } }

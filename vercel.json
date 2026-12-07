@@ -46,5 +46,12 @@
     "api/formulari.js": {
       "maxDuration": 15
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/raco-del-soci",
+      "destination": "/amics-de-la-moral",
+      "permanent": true
+    }
+  ]
 }

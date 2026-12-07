@@ -13,15 +13,14 @@
       "fotoAntiga": "teatre-antic",
       "altAntiga": "La sala d'actes de La Moral en una fotografia antiga, amb les cadires de fusta i l'escenari",
       "text": [
-        "La sala gran de l'edifici de 1929, amb platea de butaques i escenari amb teló. Hi han passat funcions de teatre, balls, actes públics, conferències i assemblees.",
+        "La sala gran de l'edifici de 1929, amb platea de butaques i escenari amb teló. Hi han passat funcions de teatre, balls, actes públics, conferències i actes de tota mena.",
         "Per a funcions, concerts, presentacions, conferències, festes i actes amb públic."
       ],
       "usos": [
         "Teatre",
         "Concerts",
         "Conferències",
-        "Balls",
-        "Assemblees"
+        "Balls"
       ]
     },
     {
@@ -46,7 +45,7 @@
     }
   ],
   "condicions": [
-    "Les persones i entitats sòcies tenen prioritat i preu reduït.",
+    "Els Amics de La Moral tenen prioritat i preu reduït.",
     "Cal fer la sol·licitud amb antelació. Et responem amb disponibilitat i preu.",
     "Qui fa servir la sala la deixa neta i en bon estat."
   ]

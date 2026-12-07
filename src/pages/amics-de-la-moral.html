@@ -1,0 +1,128 @@
+<!--meta {"title": "Amics de La Moral", "desc": "Fes-te soci o sòcia de l'Associació Amics de La Moral: carnet, preus reduïts i prioritat a les activitats de la casa. Alta en línia i pagament per Bizum o transferència.", "nav": "amics-de-la-moral"} -->
+<!doctype html>
+<html lang="ca">
+<head>
+{{head}}
+</head>
+<body>
+{{header}}
+<main id="contingut">
+
+  <header class="pagina pagina--soci amb-foto foto-taula vel-granat">
+    <p class="etiqueta">Associació Amics de La Moral</p>
+    <h1>122 anys aguantant gràcies a la gent. Ara et toca a tu.</h1>
+    <p class="entradeta">Fes-te soci o sòcia dels Amics de La Moral, l'associació que acompanya la casa. Tindràs el carnet, preus reduïts i prioritat a les activitats.</p>
+    <nav class="dins-pagina" aria-label="En aquesta pàgina"><a href="#entitats">Cooperativa i Amics</a><a href="#avantatges">Avantatges</a><a href="#alta">Alta</a><a href="#carnet">Carnet</a><a href="#proposa">Proposa una activitat</a></nav>
+  </header>
+
+  <section class="bloc entitats" id="entitats" aria-labelledby="t-entitats">
+    <div class="bloc__cap"><h2 id="t-entitats">Dues entitats, una casa</h2></div>
+    <div class="entitats__graella">
+      <div class="entitat">
+        <p class="entitat__any">1904</p>
+        <h3>Cooperativa La Moral</h3>
+        <p>L'entitat històrica, fundada pels treballadors del barri del Progrés. És la cooperativa de Güell i Ferrer, 86, i la que obre la casa.</p>
+      </div>
+      <div class="entitat entitat--amics">
+        <p class="entitat__any">Avui</p>
+        <h3>Associació Amics de La Moral</h3>
+        <p>On et pots fer soci o sòcia. Els Amics tenen el carnet, preus reduïts i prioritat a les activitats, i fan costat a la casa.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloc esgrafiat" id="avantatges" aria-labelledby="t-avantatges">
+    <div class="bloc__cap"><h2 id="t-avantatges">Què hi guanyes com a Amic de La Moral</h2></div>
+    <ul class="avantatges">
+      <li><b>Carnet de soci</b><span>El carnet dels Amics de La Moral, aviat també al mòbil.</span></li>
+      <li><b>Preu reduït</b><span>A les activitats amb entrada. <span class="vf">Confirmar descomptes</span></span></li>
+      <li><b>Prioritat a les sales</b><span>I tarifa reduïda per llogar la sala d'actes o la polivalent. <span class="vf">Confirmar</span></span></li>
+      <li><b>Places reservades</b><span>Quan una activitat té places limitades, els Amics tenen preferència. <span class="vf">Confirmar</span></span></li>
+    </ul>
+  </section>
+
+  <section class="bloc soci lavat foto-taula" id="alta" aria-labelledby="t-alta">
+    <div class="soci__info">
+      <h2 id="t-alta">Uneix-te als Amics en tres passos</h2>
+      <ol class="passos">
+        <li><b>Omple el formulari</b><span>Dos minuts. No et demanem el DNI ni el compte bancari per internet.</span></li>
+        <li><b>Paga la quota</b><span>Per Bizum o transferència, amb el concepte «Alta Amics» i el teu nom.</span></li>
+        <li><b>Benvinguda</b><span>L'associació valida l'alta, et confirmem per correu i reps el carnet.</span></li>
+      </ol>
+      <div class="pagament">
+        <h3>Dades de pagament</h3>
+        <dl>
+          <div><dt>Quota anual</dt><dd><span class="vf">__ €</span></dd></div>
+          <div><dt>Bizum</dt><dd><span class="vf">Número</span></dd></div>
+          <div><dt>Transferència</dt><dd><span class="vf">IBAN de l'associació</span></dd></div>
+          <div><dt>Concepte</dt><dd>Alta Amics + nom i cognoms</dd></div>
+        </dl>
+        <p class="nota">Envia el justificant a <a href="mailto:lamoralcoop@gmail.com">lamoralcoop@gmail.com</a> o porta'l a la casa.</p>
+      </div>
+    </div>
+    <form class="formulari" action="/api/formulari" method="post" data-formulari>
+      <input type="hidden" name="tipus" value="soci">
+      {{form:camps}}
+      <h3>Sol·licitud d'alta als Amics</h3>
+      <div class="fila">
+        <div class="camp"><label for="s-nom">Nom *</label><input id="s-nom" name="nom" required="required" autocomplete="given-name" maxlength="60"></div>
+        <div class="camp"><label for="s-cog">Cognoms *</label><input id="s-cog" name="cognoms" required="required" autocomplete="family-name" maxlength="80"></div>
+      </div>
+      <div class="fila">
+        <div class="camp"><label for="s-correu">Correu *</label><input id="s-correu" name="correu" type="email" required="required" autocomplete="email" maxlength="200"></div>
+        <div class="camp"><label for="s-tel">Telèfon *</label><input id="s-tel" name="telefon" type="tel" required="required" autocomplete="tel" maxlength="30"></div>
+      </div>
+      <div class="camp"><label for="s-adr">Adreça</label><input id="s-adr" name="adreca" autocomplete="street-address" maxlength="150"></div>
+      <div class="fila">
+        <div class="camp"><label for="s-cp">Codi postal</label><input id="s-cp" name="cp" inputmode="numeric" autocomplete="postal-code" maxlength="5"></div>
+        <div class="camp"><label for="s-pob">Població</label><input id="s-pob" name="poblacio" value="Badalona" autocomplete="address-level2" maxlength="60"></div>
+      </div>
+      <fieldset class="camp"><legend>Com pagaràs la quota? *</legend><div class="opcions"><label><input type="radio" name="pagament" value="bizum" required="required"> Bizum</label><label><input type="radio" name="pagament" value="transferencia"> Transferència</label></div></fieldset>
+      <div class="camp"><label for="s-int">Què t'interessa de La Moral?</label><textarea id="s-int" name="missatge" maxlength="1000" placeholder="Ball, teatre, escacs, proposar una activitat…"></textarea></div>
+      {{form:consentiment}}
+      <button class="boto" type="submit">Envia la sol·licitud</button>
+      {{form:estat}}
+    </form>
+  </section>
+
+  <section class="bloc carnet-bloc" id="carnet" aria-labelledby="t-carnet">
+    <div class="carnet" aria-hidden="true">
+      <div class="carnet__cap"><span class="carnet__marca">Amics de La Moral</span><span>Soci/sòcia</span></div>
+      <p class="carnet__nom">El teu nom</p>
+      <p class="carnet__num">Núm. 0000, des de 2027</p>
+      <div class="carnet__qr"></div>
+      <div class="iris iris--carnet"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+    <div>
+      <p class="etiqueta">Properament</p>
+      <h2 id="t-carnet">El carnet dels Amics, al mòbil</h2>
+      <p>Estem preparant l'espai dels Amics: carnet digital amb codi QR, inscripcions amb un clic i el pagament de la quota en línia.</p>
+      <p class="nota">Si t'hi uneixes ara, serà el primer que rebràs.</p>
+    </div>
+  </section>
+
+  <section class="bloc doble doble--form esgrafiat esgrafiat--esquerra" id="proposa" aria-labelledby="t-proposa">
+    <div>
+      <h2 id="t-proposa">Proposa una activitat</h2>
+      <p>Vols fer un taller, un concert, una xerrada o un torneig? Tens una idea per a una festa? Explica-la a l'equip. La Moral es fa amb les propostes de la gent.</p>
+    </div>
+    <form class="formulari" action="/api/formulari" method="post" data-formulari>
+      <input type="hidden" name="tipus" value="proposta">
+      {{form:camps}}
+      <div class="fila">
+        <div class="camp"><label for="p-nom">Nom *</label><input id="p-nom" name="nom" required="required" autocomplete="name" maxlength="100"></div>
+        <div class="camp"><label for="p-correu">Correu *</label><input id="p-correu" name="correu" type="email" required="required" autocomplete="email" maxlength="200"></div>
+      </div>
+      <div class="camp"><label for="p-msg">La teva proposta *</label><textarea id="p-msg" name="missatge" required="required" minlength="10" maxlength="3000"></textarea></div>
+      {{form:consentiment}}
+      <button class="boto boto--linia" type="submit">Envia la proposta</button>
+      {{form:estat}}
+    </form>
+  </section>
+
+</main>
+{{footer}}
+{{js:menu}}
+{{js:formulari}}
+</body>
+</html>

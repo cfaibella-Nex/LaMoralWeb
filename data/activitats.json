@@ -6,15 +6,14 @@
     "Música",
     "Escacs",
     "Xerrades",
-    "Festa",
-    "Assemblea"
+    "Festa"
   ],
   "habituals": [
     {
       "id": "balls",
       "titol": "Balls de cap de setmana",
       "quan": "Dissabtes i diumenges a la tarda",
-      "text": "La tradició de ball de la casa, a la sala d'actes. Oberts a socis i a tothom.",
+      "text": "La tradició de ball de la casa, a la sala d'actes. Oberts a tothom.",
       "verificar": "Dies, horari i preu"
     },
     {
@@ -77,20 +76,6 @@
       "preu": "Gratuït",
       "inscripcio": true,
       "text": "Repàs de la història de La Moral i de les cooperatives obreres de la ciutat.",
-      "exemple": true
-    },
-    {
-      "id": "assemblea-2027",
-      "titol": "Assemblea general de socis",
-      "data": "2027-02-27",
-      "hora": "17.00",
-      "cat": "Assemblea",
-      "lloc": "Sala d'actes",
-      "preuSoci": "Socis",
-      "preu": "Només socis",
-      "inscripcio": false,
-      "nomesSocis": true,
-      "text": "Rendició de comptes i pla d'activitats de l'any.",
       "exemple": true
     },
     {
