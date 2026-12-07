@@ -32,29 +32,18 @@
     </div>
   </section>
 
-  <section class="bloc doble doble--form lavat foto-panoramica" id="escriu" aria-labelledby="t-escriu">
-    <div>
-      <h2 id="t-escriu">Escriu-nos</h2>
-      <p>Per a qualsevol dubte, proposta o col·laboració. Si vols llogar una sala, fes servir el <a href="/espais#reserva">formulari d'espais</a>; si vols fer-te soci dels Amics de La Moral, el de la <a href="/amics-de-la-moral#alta">pàgina dels Amics</a>.</p>
+  <section class="bloc lavat foto-panoramica canals" id="escriu" aria-labelledby="t-escriu">
+    <div class="bloc__cap"><h2 id="t-escriu">Parla amb nosaltres</h2><p>La secretaria t'atén per correu, per telèfon o per Instagram.</p></div>
+    <div class="canals__graella">
+      <a class="canal" href="mailto:lamoralcoop@gmail.com"><span class="canal__t">Correu</span><span class="canal__d">lamoralcoop@gmail.com</span></a>
+      <a class="canal" href="tel:+34648072109"><span class="canal__t">Telèfon</span><span class="canal__d">648 07 21 09</span></a>
+      <a class="canal" href="https://www.instagram.com/cooperativalamoral/" rel="noopener"><span class="canal__t">Instagram</span><span class="canal__d">@cooperativalamoral</span></a>
     </div>
-    <form class="formulari" action="/api/formulari" method="post" data-formulari>
-      <input type="hidden" name="tipus" value="contacte">
-      {{form:camps}}
-      <div class="fila">
-        <div class="camp"><label for="c-nom">Nom *</label><input id="c-nom" name="nom" required="required" autocomplete="name" maxlength="100"></div>
-        <div class="camp"><label for="c-correu">Correu *</label><input id="c-correu" name="correu" type="email" required="required" autocomplete="email" maxlength="200"></div>
-      </div>
-      <div class="camp"><label for="c-tema">Tema</label><select id="c-tema" name="tema"><option>Informació general</option><option value="memoria">Memòria i fotos antigues</option><option>Col·laboració o entitat</option><option>Premsa</option><option>Altres</option></select></div>
-      <div class="camp"><label for="c-msg">Missatge *</label><textarea id="c-msg" name="missatge" required="required" minlength="10" maxlength="4000"></textarea></div>
-      {{form:consentiment}}
-      <button class="boto" type="submit">Envia el missatge</button>
-      {{form:estat}}
-    </form>
+    <p class="canals__accions"><a class="boto" href="/espais#reserva">Reserva el teu espai</a> <a class="boto boto--linia" href="/amics-de-la-moral#alta">Fes-te soci dels Amics</a></p>
   </section>
 
 </main>
 {{footer}}
 {{js:menu}}
-{{js:formulari}}
 </body>
 </html>

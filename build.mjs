@@ -146,7 +146,6 @@ const nav = [
   ['inici', '/', 'Inici'],
   ['historia', '/historia', 'Història'],
   ['qui-som', '/qui-som', 'Qui som'],
-  ['agenda', '/agenda', 'Agenda'],
   ['espais', '/espais', 'Espais'],
   ['amics-de-la-moral', '/amics-de-la-moral', 'Amics de La Moral'],
   ['contacte', '/contacte', 'Contacte'],

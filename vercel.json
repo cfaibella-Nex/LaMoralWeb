@@ -52,6 +52,11 @@
       "source": "/raco-del-soci",
       "destination": "/amics-de-la-moral",
       "permanent": true
+    },
+    {
+      "source": "/agenda",
+      "destination": "/#activitats",
+      "permanent": true
     }
   ]
 }

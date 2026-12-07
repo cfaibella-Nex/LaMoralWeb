@@ -1,4 +1,4 @@
-// Formularis de la web (contacte, inscripció, reserva, alta als Amics de La Moral, proposta)
+// Formularis de la web: reserva d'espai i alta als Amics de La Moral
 // → correu a la bústia de La Moral via Gmail (SMTP). No es desa res.
 // Variables d'entorn a Vercel:
 //   GMAIL_USER          compte que envia (lamoralcoop@gmail.com)
@@ -16,16 +16,10 @@ const CORREU = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]{2,}$/;
 
 /* Camps acceptats per tipus: [nom, etiqueta, màxim, obligatori] */
 const TIPUS = {
-  contacte: { titol: 'Missatge de contacte', ok: "Missatge enviat. Et respondrem al correu que ens has donat.",
-    camps: [['tema', 'Tema', 60], ['missatge', 'Missatge', 4000, true]] },
-  inscripcio: { titol: 'Inscripció a activitat', ok: "Inscripció rebuda! T'enviarem la confirmació per correu.",
-    camps: [['activitat', 'Activitat', 120, true], ['places', 'Places', 3, true], ['telefon', 'Telèfon', 30], ['soci', 'És dels Amics de La Moral', 3]] },
   reserva: { titol: "Sol·licitud d'espai", ok: 'Sol·licitud rebuda. Et respondrem amb disponibilitat i preu.',
     camps: [['espai', 'Espai', 40, true], ['data', 'Data', 10, true], ['horari', 'Horari', 40, true], ['activitat', "Tipus d'activitat", 80, true], ['persones', 'Persones', 4], ['entitat', 'Entitat', 100], ['telefon', 'Telèfon', 30, true], ['soci', 'És dels Amics de La Moral', 3], ['missatge', 'Detalls', 2000]] },
   soci: { titol: "Sol·licitud d'alta als Amics de La Moral", ok: "Sol·licitud enviada! Recorda fer el pagament de la quota. L'associació et confirmarà l'alta per correu.",
     camps: [['cognoms', 'Cognoms', 80, true], ['telefon', 'Telèfon', 30, true], ['adreca', 'Adreça', 150], ['cp', 'Codi postal', 5], ['poblacio', 'Població', 60], ['pagament', 'Pagament', 20, true], ['missatge', 'Interessos', 1000]] },
-  proposta: { titol: "Proposta d'activitat", ok: 'Proposta rebuda. La junta la valorarà i et respondrem.',
-    camps: [['missatge', 'Proposta', 3000, true]] },
 };
 
 function respon(req, res, estat, missatge) {
