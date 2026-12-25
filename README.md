@@ -1,89 +1,80 @@
-# Web de la Cooperativa La Moral
+# Web de La Moral (Badalona, 1904)
 
-Web de la Cooperativa La Moral de Badalona (fundada el 1904). Mentre està en proves es publica a
-`lamoral.nexsocial.org`. Té la mateixa arquitectura que la web de l'AVV Canyadó.
+Web aparador de la Cooperativa La Moral i de l'Associació Amics de La Moral. Té dos objectius:
 
-Fet amb HTML, CSS i JS, sense dependències al navegador. Un sol script (`build.mjs`) munta les pàgines a `dist/`.
-Els formularis van a una funció de Vercel (`api/formulari.js`) que els envia per correu a La Moral. No es desa res.
+1. **Reserva el teu espai**: lloguer de la sala d'actes i de la sala polivalent.
+2. **Fes-te soci dels Amics de La Moral**: alta a l'associació.
+
+Les activitats i els tallers es publiquen a Instagram (@cooperativalamoral). La web no té agenda pròpia i remet sempre
+al correu, al telèfon i a Instagram, que és on treballa la secretaria. No cal actualitzar-la per a la feina del dia a dia.
+
+Publicada a `lamoral.nexsocial.org`. Fet amb HTML, CSS i JS, sense dependències al navegador. Un sol script
+(`build.mjs`) munta les pàgines a `dist/`. Els dos formularis van a una funció de Vercel (`api/formulari.js`) que els
+envia per correu a la secretaria. No es desa res.
 
 ## Estructura
 
 | On | Què |
 |---|---|
-| `data/activitats.json` | **Agenda.** Les activitats noves van a `activitats`. Les passades passen soles a «Anteriors». `habituals` són les activitats de cada setmana |
-| `data/espais.json` | **Espais**: sala d'actes i sala polivalent (textos, mides, fotos, condicions) |
 | `src/pages/` | Una pàgina per fitxer, amb un bloc `<!--meta {...} -->` a dalt |
 | `src/partials/` | `<head>`, capçalera i peu comuns |
-| `src/assets/css/site.css` | Estil. Marca: pedra i rosa de la façana, granat de les fusteries i la bandera de la cooperació |
-| `src/assets/img/` | Fotos en webp + jpg |
-| `api/formulari.js` | Formularis: contacte, inscripció, sol·licitud d'espai, alta de soci i proposta |
+| `data/espais.json` | Sala d'actes i sala polivalent: textos, mides, fotos i condicions |
+| `src/assets/css/site.css` | Estil: calç i estuc de la façana, granat de les fusteries, esgrafiat de 1929 |
+| `src/assets/img/` | Fotos en webp + jpg, l'esgrafiat extret de la façana i el plànol del teatre |
+| `api/formulari.js` | Formularis: sol·licitud d'espai i alta als Amics de La Moral |
+| `vercel.json` | Build (`FINAL=1`), capçaleres de seguretat i redireccions de les adreces antigues |
 
-## Afegir una activitat
+`agenda.html` i `raco-del-soci.html` només redirigeixen les adreces antigues. Es poden esborrar.
+`data/activitats.json` i `agenda.js` ja no es fan servir.
 
-Afegeix un objecte a `data/activitats.json` → `activitats`:
+## Canvis habituals
 
-```json
-{ "id": "ball-carnaval-2027", "titol": "Ball de Carnaval", "data": "2027-02-13", "hora": "18.00",
-  "cat": "Ball", "lloc": "Sala d'actes", "preuSoci": "Gratuït", "preu": "5 €",
-  "inscripcio": true, "text": "Text curt." }
-```
+- **Telèfon, correu o Instagram**: `src/partials/footer.html`, `src/pages/contacte.html` i la franja final de `src/pages/index.html`.
+- **Dades d'una sala**: `data/espais.json`.
+- **Textos dels Amics**: `src/pages/amics-de-la-moral.html`.
 
-- Amb `"inscripcio": true` surt el botó «Inscriu-t'hi» i l'activitat apareix al desplegable del formulari.
-- Amb `"nomesSocis": true` surt la indicació «Només socis».
-- Les activitats amb `"exemple": true` són inventades i surten marcades amb ⚑. **Esborra-les quan hi hagi l'agenda real.**
-
-Fes commit: Vercel la publica en un minut.
-
-## Contingut pendent (⚑)
-
-Tot el que surt ratllat en groc amb ⚑ s'ha de confirmar amb la junta. Quan estigui tot validat, afegeix a Vercel la
-variable `FINAL=1` i les marques desapareixen.
-
-- Quota anual, número de Bizum i IBAN
-- Avantatges reals de ser soci (descomptes, tarifes de sales, prioritat)
-- Horari d'atenció
-- Junta actual (càrrecs i noms) i entitats que fan activitat a la casa
-- Aforament i foto de la sala polivalent
-- Agenda real i dies/horaris de les activitats habituals
-- Estatuts, darrera acta i NIF (F08173510, tret de registres públics)
-- Revisió de la política de privacitat
+Fes commit i push: Vercel la publica en un minut.
 
 ## Publicació (Vercel)
 
-1. Importa el repo a Vercel. El `vercel.json` ja defineix el build i la sortida `dist`.
-2. Variables d'entorn:
+1. El `vercel.json` ja defineix el build (`FINAL=1 node build.mjs`) i la sortida `dist`.
+2. Variables d'entorn perquè funcionin els formularis:
    - `GMAIL_USER` = `lamoralcoop@gmail.com`
-   - `GMAIL_APP_PASSWORD` = contrasenya d'aplicació de Google (cal tenir activada la verificació en dos passos al compte)
+   - `GMAIL_APP_PASSWORD` = contrasenya d'aplicació de Google (cal la verificació en dos passos al compte)
    - opcional `FORMULARI_DESTI` si els formularis han d'anar a una altra bústia
-3. Domini: `lamoral.nexsocial.org` amb un registre CNAME a `cname.vercel-dns.com`, configurat a IONOS.
-4. **Mentre està en proves la web no s'indexa** (`noindex` + `robots.txt`). Quan passi al domini definitiu:
-   `INDEXAR=1` i `SITE_URL=https://…`.
+3. Domini: `lamoral.nexsocial.org` amb un CNAME cap a Vercel, configurat a IONOS.
+4. **La web encara no s'indexa** (`noindex`). Quan es doni per definitiva, canvia el build a
+   `FINAL=1 INDEXAR=1 node build.mjs` i, si canvia el domini, afegeix `SITE_URL=https://…`.
 
 Sense les variables de Gmail, els formularis responen «encara no està actiu» i mostren el correu de contacte.
 
 ## Local
 
 ```bash
-node build.mjs            # genera dist/
+node build.mjs            # genera dist/ amb les marques ⚑ visibles (mode revisió)
+FINAL=1 node build.mjs    # genera dist/ com en producció
 npm run dev               # genera i serveix a http://localhost:4321
 ```
 
+## Pendent de confirmar amb La Moral
+
+- NIF i domicili de l'Associació Amics de La Moral (política de privacitat, responsable de les altes).
+- Avantatges reals dels Amics (preus reduïts, tarifa reduïda de sales, prioritat de places).
+- Font exacta del plànol del teatre (catàleg de teatres del Barcelonès).
+
 ## Fotos i drets
 
-- Fotos històriques: L'Abans i Museu de Badalona (botiga, 1934, foto Nyssen), via Badalona Recuerdos.
+- Fotos històriques: L'Abans i Museu de Badalona (botiga, 1934, foto Nyssen). La foto de la botiga porta la marca
+  d'aigua del Museu de Badalona: cal demanar-ne permís o una còpia neta.
 - Façana amb la bandera i junta: Tomeu Ferrer (L'Independent de Badalona).
 - Detall de l'esgrafiat de la façana: blog Redescubriendo Barcelona (2019).
 - Taula rodona dels 120 anys: Badalona Comunicació.
+- Medalla dels Amics de La Moral: perfil d'Instagram de La Moral (cal l'original en alta resolució).
 
-**Abans de publicar en obert cal el permís dels autors o substituir-les per fotos pròpies de La Moral.**
-Les fotos més importants per substituir: portada (façana), sala d'actes i sala polivalent.
+**Abans d'anunciar la web en obert cal el permís dels autors o substituir-les per fotos pròpies.**
 
 ## Privacitat
 
 No hi ha galetes, analítica ni recursos de tercers, excepte el mapa d'OpenStreetMap a Contacte. Les tipografies
 (Libre Caslon Display, Libre Caslon Text i Public Sans, llicència OFL) se serveixen des del mateix domini.
-El formulari d'alta no demana el DNI ni el compte bancari: es recullen quan la junta valida l'alta.
-
-## Fase 2 (no inclosa)
-
-Panell d'admin d'activitats, inscripcions i reserves, pagament de quotes en línia, àrea privada de socis i carnet digital.
+El formulari d'alta no demana el DNI ni el compte bancari.

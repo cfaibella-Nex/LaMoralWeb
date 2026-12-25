@@ -37,6 +37,30 @@
     <div><b>100</b><span>persones d'aforament a la sala d'actes</span></div>
   </section>
 
+  <section class="bloc lloga esgrafiat esgrafiat--esquerra" id="lloga" aria-labelledby="t-lloga">
+    <div class="bloc__cap">
+      <div><p class="etiqueta">Espais per llogar</p><h2 id="t-lloga">Reserva el teu espai</h2></div>
+      <p class="lloga__intro">Celebracions, assajos, actes, presentacions i tallers. Explica'ns què vols fer i et responem amb disponibilitat i preu.</p>
+    </div>
+    <div class="lloga__graella">
+      <a class="sala-card" href="/espais#sala-actes">
+        {{foto:sala-actes-card}}
+        <span class="sala-card__text">
+          <span class="sala-card__nom">Sala d'actes</span>
+          <span class="sala-card__dades"><span>168 m²</span><span>100 persones</span><span>Escenari i teló</span></span>
+        </span>
+      </a>
+      <a class="sala-card" href="/espais#sala-polivalent">
+        {{foto:sala-polivalent-card}}
+        <span class="sala-card__text">
+          <span class="sala-card__nom">Sala polivalent</span>
+          <span class="sala-card__dades"><span>123 m²</span><span>Diàfana</span><span>Tallers i assajos</span></span>
+        </span>
+      </a>
+    </div>
+    <p class="lloga__accio"><a class="boto" href="/espais#reserva">Sol·licita una sala</a></p>
+  </section>
+
   <section class="bloc lavat foto-facana29 activitats" id="activitats" aria-labelledby="t-activitats">
     <div class="activitats__text">
       <p class="etiqueta">Activitats</p>
@@ -49,32 +73,15 @@
     </ul>
   </section>
 
-  <section class="bloc portes amb-foto foto-pista vel-fosc" aria-labelledby="t-portes">
-    <h2 id="t-portes" class="visualment-amagat">Què pots fer a La Moral</h2>
-    <a class="porta" href="/espais#reserva">
-      <span class="porta__num">01</span>
-      <span class="porta__t">Reserva el teu espai</span>
-      <span class="porta__d">Sala d'actes amb escenari per a 100 persones i sala polivalent, per a celebracions, assajos, actes i tallers.</span>
-    </a>
-    <a class="porta porta--destac" href="/amics-de-la-moral#alta">
-      <span class="porta__num">02</span>
-      <span class="porta__t">Fes-te soci dels Amics</span>
-      <span class="porta__d">Carnet dels Amics de La Moral, preus reduïts i prioritat a les activitats.</span>
-    </a>
-    <a class="porta" href="https://www.instagram.com/cooperativalamoral/" rel="noopener">
-      <span class="porta__num">03</span>
-      <span class="porta__t">Segueix-nos a Instagram</span>
-      <span class="porta__d">Totes les activitats i els tallers de cada mes, a @cooperativalamoral.</span>
-    </a>
-  </section>
-
-  <section class="bloc doble esgrafiat esgrafiat--esquerra" aria-labelledby="t-sala">
-    <figure class="doble__foto arc">{{foto:taula-120}}</figure>
-    <div>
-      <p class="etiqueta">Espais</p>
-      <h2 id="t-sala">Un escenari amb gairebé cent anys</h2>
-      <p>La sala d'actes, de 168 m² i amb aforament per a 100 persones, acull funcions, balls, conferències i actes des que es va inaugurar l'edifici. Al seu costat, una sala polivalent de 123 m² per a tallers i assajos.</p>
-      <p><a class="enllac-fort" href="/espais">Veure els espais i com reservar-los</a></p>
+  <section class="amics-banda" aria-labelledby="t-amics">
+    <div class="amics-banda__dins">
+      <div class="amics-banda__text">
+        <p class="etiqueta">Associació Amics de La Moral</p>
+        <h2 id="t-amics">Fes-te soci dels Amics de La Moral</h2>
+        <p>La casa ha arribat fins aquí gràcies a la gent del barri. Fes-te'n soci o sòcia i tindràs el carnet dels Amics, preus reduïts i prioritat a les activitats.</p>
+        <p class="botons"><a class="boto" href="/amics-de-la-moral#alta">Fes-te soci dels Amics</a> <a class="enllac-fort" href="/amics-de-la-moral">Com funciona</a></p>
+      </div>
+      <div class="amics-banda__carnet">{{carnet}}</div>
     </div>
   </section>
 
@@ -94,7 +101,7 @@
       <h2 id="t-visita">Passa per la casa</h2>
       <div class="franja__cols">
         <p><strong>c/ Güell i Ferrer, 86</strong><br>08912 Badalona<br>Barri del Progrés</p>
-        <p><strong>Horari d'atenció</strong><br><span class="vf">Dies i hores</span></p>
+        <p><strong>Truca'ns o escriu-nos</strong><br><a href="tel:+34648072109">648 07 21 09</a><br><a href="mailto:lamoralcoop@gmail.com">lamoralcoop@gmail.com</a></p>
         <p><a href="/contacte">Com arribar-hi i contacte</a></p>
       </div>
     </div>

@@ -30,7 +30,7 @@
   --boto: #9E2F43;      /* farcit granat; blanc a sobre 7.1:1 */
   --boto-f: #82243A;
   --estuc: #F6D9CC;     /* rosa clar sobre foto i granat */
-  --terracota: #B4442E; /* 5.4:1 */
+  --terracota: #A63D29; /* 6.1:1 sobre calç, 5.1:1 sobre estuc */
   --verd: #2B6E4F; --blau: #2B4C9B; /* colors de la bandera cooperativa, per a xifres grans */
   --or: #D9B26A;        /* només sobre --fosc (8.2:1) */
   --ok-fons: #E3EBDD; --ok-text: #24361C; --ok-vora: #6E8A5E;
@@ -750,3 +750,50 @@ ol.cronologia.esgrafiat { padding-left: max(24px, calc((100% - var(--amplada)) /
 .canals__accions { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px; }
 @media (max-width: 760px) { .canals__graella { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .canal { transition: none; } .canal:hover { transform: none; } }
+
+/* ============ v15 · Home amb els dos objectius: sales i Amics ============ */
+.lloga .bloc__cap { align-items: end; gap: 24px 64px; }
+.lloga__intro { max-width: 46ch; color: var(--gris); }
+.lloga__graella { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.sala-card { position: relative; display: block; overflow: hidden; border-radius: 160px 160px var(--r) var(--r); aspect-ratio: 4 / 4.4; color: var(--clar); text-decoration: none; isolation: isolate; }
+.sala-card picture, .sala-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sala-card img { transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.sala-card::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgb(var(--vel) / 0) 45%, rgb(var(--vel) / .82) 100%); }
+.sala-card__text { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 28px 32px 30px; display: grid; gap: 10px; }
+.sala-card__nom { font: 400 clamp(32px, 3.4vw, 48px)/1 var(--display); }
+.sala-card__dades { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; color: var(--estuc); }
+.sala-card:hover img, .sala-card:focus-visible img { transform: scale(1.04); }
+.sala-card:focus-visible { outline: 3px solid var(--granat); outline-offset: 4px; }
+.lloga__accio { margin-top: 32px; }
+@media (max-width: 760px) { .lloga__graella { grid-template-columns: minmax(0, 1fr); } .sala-card { aspect-ratio: 4 / 4; border-radius: 120px 120px var(--r) var(--r); } }
+
+/* Banda dels Amics, sobre l'estuc de la façana, amb el carnet */
+.amics-banda { position: relative; isolation: isolate; overflow: clip; background: var(--rosa); }
+.amics-banda::after { content: ""; position: absolute; z-index: -1; inset: auto -80px -40px auto; width: min(760px, 70vw); aspect-ratio: 1381 / 682; opacity: .12; transform: scaleX(-1);
+  background: url("/assets/img/esgrafiat-garlanda.png") center / contain no-repeat; background: image-set(url("/assets/img/esgrafiat-garlanda.webp") type("image/webp"), url("/assets/img/esgrafiat-garlanda.png") type("image/png")) center / contain no-repeat; }
+.amics-banda__dins { max-width: var(--amplada); margin: 0 auto; padding: 112px 24px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 48px 80px; align-items: center; }
+.amics-banda__text p:not(.etiqueta):not(.botons) { max-width: 50ch; }
+.amics-banda__text .botons { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 28px; }
+.amics-banda__carnet { display: grid; place-items: center; }
+@media (max-width: 860px) { .amics-banda__dins { grid-template-columns: minmax(0, 1fr); padding: 80px 24px; } }
+
+/* El carnet dels Amics */
+.carnet-amics { position: relative; isolation: isolate; overflow: hidden; width: min(400px, 100%); aspect-ratio: 1.586; border-radius: 18px; padding: 24px 26px; display: grid; grid-template-rows: auto 1fr auto auto; color: var(--clar); background: var(--boto);
+  box-shadow: 0 30px 50px -24px rgb(var(--vel) / .55), inset 0 0 0 1px rgb(var(--llum) / .14); transform: rotate(-4deg); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.carnet-amics::before { content: ""; position: absolute; z-index: -1; right: -40px; bottom: -20px; width: 330px; aspect-ratio: 1381 / 682; opacity: .16; filter: brightness(4) saturate(0);
+  background: url("/assets/img/esgrafiat-garlanda.png") center / contain no-repeat; }
+.carnet-amics:hover { transform: rotate(-1deg) translateY(-4px); }
+.carnet-amics__cap { display: flex; align-items: center; gap: 14px; }
+.carnet-amics__cap img { width: 56px; height: 56px; filter: drop-shadow(0 4px 8px rgb(var(--negre) / .35)); }
+.carnet-amics__marca { display: block; font: 400 24px/1.05 var(--display); }
+.carnet-amics__sub { display: block; font-size: 12px; color: var(--estuc); margin-top: 4px; }
+.carnet-amics__tipus { align-self: end; font-size: 12px; color: var(--estuc); }
+.carnet-amics__nom { font: 400 24px/1.2 var(--serif); margin-top: 2px; }
+.carnet-amics__num { font-size: 12px; color: var(--estuc); margin-top: 6px; }
+.alta__carnet { margin-top: 40px; display: grid; place-items: start; }
+.alta__carnet .carnet-amics { width: min(340px, 100%); }
+@media (prefers-reduced-motion: reduce) { .sala-card img, .carnet-amics { transition: none; } .sala-card:hover img { transform: none; } .carnet-amics:hover { transform: rotate(-4deg); } }
+.carnet-amics::before { opacity: .09; }
+.activitats__text h2 + p, .amics-banda__text h2 + p, .lloga h2 + p { margin-top: 18px; }
+.carnet-amics__sub, .carnet-amics__tipus, .carnet-amics__num { color: var(--clar); }
+.carnet-amics__sub { opacity: 1; }

@@ -43,6 +43,12 @@ const MIDES = {
   'sala-actes-buida': [1600, 1624, 800], 'facana-1929': [1600, 1558, 800], 'sala-polivalent': [1500, 1599, 800], 'sala-actes-cadires': [1600, 1588, 800], 'sala-estar': [1800, 1298, 800],
   'facana-1926': [800, 1368], 'cafe-antic': [724, 435], 'carnisseria-antiga': [800, 600], 'facana-bandera-cat': [595, 805], 'facana-sol-2': [640, 480],
 };
+const CARNET = `<div class="carnet-amics" aria-hidden="true">
+  <div class="carnet-amics__cap"><img src="/assets/img/medalla-176.png" width="56" height="56" alt=""><div><span class="carnet-amics__marca">Amics de La Moral</span><span class="carnet-amics__sub">Badalona, des de 1904</span></div></div>
+  <span class="carnet-amics__tipus">Carnet de soci o sòcia</span>
+  <span class="carnet-amics__nom">El teu nom</span>
+  <span class="carnet-amics__num">Güell i Ferrer, 86</span>
+</div>`;
 function foto(nom, alt, { sizes = '100vw', classe = '', lazy = true, prioritat = false } = {}) {
   const [w, h, petita] = MIDES[nom] || [800, 600];
   const set = (ext) => (petita ? `/assets/img/${nom}-${petita}.${ext} ${petita}w, /assets/img/${nom}.${ext} ${w}w` : `/assets/img/${nom}.${ext} ${w}w`);
@@ -92,7 +98,7 @@ function espaisHTML() {
   return espais.espais.map((e, n) => {
     const dades = [
       ['Superfície', `${e.m2} m²`],
-      ['Aforament', e.aforament ? esc(e.aforament) : vf('persones')],
+      ...(e.aforament ? [['Aforament', esc(e.aforament)]] : []),
       ...(e.planta ? [['Accés', esc(e.planta)]] : []),
     ].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
     const imatge = e.foto
@@ -200,6 +206,9 @@ function render(fitxer) {
     '{{foto:botiga-1934}}': foto('botiga-1934', "L'interior de la botiga de la cooperativa el 1934, amb prestatges plens i sacs de gra al llarg del taulell", { sizes: '100vw' }),
     '{{foto:botiga-sepia}}': foto('botiga-sepia', 'La botiga de la cooperativa vista des del fons, amb els taulells i les finestres', { sizes: '(min-width: 960px) 40vw, 92vw' }),
     '{{foto:teatre-antic}}': foto('teatre-antic', "La sala d'actes antiga amb les cadires de fusta mirant l'escenari", { sizes: '(min-width: 960px) 40vw, 92vw' }),
+    '{{foto:sala-actes-card}}': foto('sala-actes-cadires', "La sala d'actes amb les cadires blaves mirant l'escenari i el teló vermell", { sizes: '(min-width: 960px) 46vw, 92vw' }),
+    '{{foto:sala-polivalent-card}}': foto('sala-polivalent', 'La sala polivalent, diàfana i amb terra de fusta', { sizes: '(min-width: 960px) 46vw, 92vw' }),
+    '{{carnet}}': CARNET,
     '{{foto:taula-120}}': foto('taula-120', "Taula rodona dels 120 anys a l'escenari de la sala d'actes, amb la bandera de la cooperació al fons", { sizes: '(min-width: 960px) 45vw, 92vw' }),
     '{{foto:junta-2024}}': foto('junta-2024', "Membres de la junta i de l'equip impulsor de La Moral a la sala de reunions", { sizes: '(min-width: 960px) 45vw, 92vw' }),
     '{{foto:moneda-social}}': foto('moneda-social', "Paper moneda de la Unió de Cooperadors de Badalona i fitxes de consum de la Cooperativa La Moral", { sizes: '(min-width: 960px) 30vw, 70vw' }),

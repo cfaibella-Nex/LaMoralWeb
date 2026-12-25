@@ -18,7 +18,7 @@ const CORREU = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]{2,}$/;
 const TIPUS = {
   reserva: { titol: "Sol·licitud d'espai", ok: 'Sol·licitud rebuda. Et respondrem amb disponibilitat i preu.',
     camps: [['espai', 'Espai', 40, true], ['data', 'Data', 10, true], ['horari', 'Horari', 40, true], ['activitat', "Tipus d'activitat", 80, true], ['persones', 'Persones', 4], ['entitat', 'Entitat', 100], ['telefon', 'Telèfon', 30, true], ['soci', 'És dels Amics de La Moral', 3], ['missatge', 'Detalls', 2000]] },
-  soci: { titol: "Sol·licitud d'alta als Amics de La Moral", ok: "Sol·licitud enviada! Recorda fer el pagament de la quota. L'associació et confirmarà l'alta per correu.",
+  soci: { titol: "Sol·licitud d'alta als Amics de La Moral", ok: "Sol·licitud enviada! Et respondrem per correu amb l'import de la quota i les dades per pagar-la.",
     camps: [['cognoms', 'Cognoms', 80, true], ['telefon', 'Telèfon', 30, true], ['adreca', 'Adreça', 150], ['cp', 'Codi postal', 5], ['poblacio', 'Població', 60], ['pagament', 'Pagament', 20, true], ['missatge', 'Interessos', 1000]] },
 };
 
